@@ -52,4 +52,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function barbershops()
+    {
+        return $this->belongsToMany(Barbershop::class, 'barbershop_users')
+            ->withPivot(['role', 'is_active'])
+            ->withTimestamps();
+    }
 }
