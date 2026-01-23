@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'auth.api' => \App\Http\Middleware\AuthMiddleware::class,
+            'tenant' => \App\Http\Middleware\TenantMiddleware::class,
         ]);
         
         // Aplicar CORS globalmente
